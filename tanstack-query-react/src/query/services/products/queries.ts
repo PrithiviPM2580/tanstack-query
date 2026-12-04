@@ -1,4 +1,4 @@
-import { queryOptions } from "@tanstack/react-query";
+import { queryOptions, infiniteQueryOptions } from "@tanstack/react-query";
 import { productsAPI } from "./api";
 import type { ProductFilter, ProductPagination } from "./types";
 
@@ -31,5 +31,15 @@ export const productQueries = {
     queryOptions({
       queryKey: [...productQueries.all(), "pagination", pagination] as const,
       queryFn: () => productsAPI.pagination(pagination),
+    }),
+  infinite: () =>
+    infiniteQueryOptions({
+      queryKey: [...productQueries.all(), "infinite"] as const,
+      initialPageParam: 0,
+      queryFn: ({ pageParam }) => productsAPI.infinite(pageParam),
+      getNextPageParam: (lastPage, _allPages, lastPageParam) => {
+        const nextSkip = lastPageParam + 8;
+        return nextSkip < lastPage.total ? nextSkip : undefined;
+      },
     }),
 };

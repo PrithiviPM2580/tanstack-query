@@ -42,4 +42,17 @@ export const productsAPI = {
 
     return { products: data.products as Product[], total: data.total };
   },
+  infinite: async (
+    skip: number,
+  ): Promise<{ products: Product[]; total: number }> => {
+    const response = await fetch(
+      `https://dummyjson.com/products?limit=8&skip=${skip}`,
+    );
+
+    if (!response.ok)
+      throw new Error("Failed to fetch products with infinite pagination");
+    const data = await response.json();
+
+    return { products: data.products as Product[], total: data.total };
+  },
 };
