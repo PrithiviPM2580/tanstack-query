@@ -1,12 +1,14 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { queryRoutes } from "@/query/routes/query-route";
+import { BrowserRouter, useRoutes } from "react-router-dom";
+
+const routes = [...queryRoutes];
+
+const RouteTree = () => useRoutes(routes);
 
 const AppRoutes = () => {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<div>Home</div>} />
-        <Route path="/about" element={<div>About</div>} />
-      </Routes>
+      <RouteTree />
     </BrowserRouter>
   );
 };
