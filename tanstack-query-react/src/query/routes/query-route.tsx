@@ -1,9 +1,14 @@
 import type { RouteObject } from "react-router-dom";
-import ALlProduct from "../components/all-products";
+import AllProduct from "../components/all-products";
+import SearchProducts from "../components/search-products";
 
 export const queryRoutes: RouteObject[] = [
   {
     path: "/all-product",
-    element: <ALlProduct />,
+    element: <AllProduct />,
+  },
+  {
+    path: "/search-product",
+    element: <SearchProducts />,
   },
 ];

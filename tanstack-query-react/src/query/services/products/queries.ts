@@ -8,4 +8,19 @@ export const productQueries = {
       queryKey: [...productQueries.all(), "getAll"] as const,
       queryFn: () => productsAPI.getProducts(),
     }),
+  search: (query: string) =>
+    queryOptions({
+      queryKey: [...productQueries.all(), "search", query] as const,
+      queryFn: () => productsAPI.searchProducts(query),
+    }),
+  browse: (query: string) =>
+    queryOptions({
+      queryKey: query
+        ? [...productQueries.all(), "search", query] as const
+        : [...productQueries.all(), "getAll"] as const,
+      queryFn: () =>
+        query
+          ? productsAPI.searchProducts(query)
+          : productsAPI.getProducts(),
+    }),
 };

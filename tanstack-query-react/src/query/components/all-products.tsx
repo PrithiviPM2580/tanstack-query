@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/card";
 import { productQueries } from "../services/products/queries";
 
-const ALlProduct = () => {
+const AllProducts = () => {
   const { data, status, error, isFetching, refetch } = useQuery(
     productQueries.getAll(),
   );
@@ -250,4 +250,4 @@ const ALlProduct = () => {
   );
 };
 
-export default ALlProduct;
+export default AllProducts;
