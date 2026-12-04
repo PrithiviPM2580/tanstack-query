@@ -4,6 +4,8 @@ import SearchProducts from "../components/search-products";
 import SortProducts from "../components/sort-products";
 import PaginationProducts from "../components/pagination-products";
 import InfiniteProducts from "../components/infinite-products";
+import Products from "../components/get-product/products";
+import GetProduct from "../components/get-product/get-product";
 
 export const queryRoutes: RouteObject[] = [
   {
@@ -25,5 +27,13 @@ export const queryRoutes: RouteObject[] = [
   {
     path: "/infinite-product",
     element: <InfiniteProducts />,
+  },
+  {
+    path: "/initial-data-product/",
+    element: <Products />,
+  },
+  {
+    path: "/initial-data-product/:id",
+    element: <GetProduct />,
   },
 ];

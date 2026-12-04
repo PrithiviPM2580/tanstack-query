@@ -42,4 +42,9 @@ export const productQueries = {
         return nextSkip < lastPage.total ? nextSkip : undefined;
       },
     }),
+  initialData: (id: number) =>
+    queryOptions({
+      queryKey: [...productQueries.all(), "initialData", id] as const,
+      queryFn: () => productsAPI.initialData(id),
+    }),
 };
