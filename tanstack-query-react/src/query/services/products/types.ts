@@ -12,3 +12,11 @@ export interface Product {
   images: string[];
   availabilityStatus: string;
 }
+
+export type ShortBy = "title" | "price" | "rating";
+export type Order = "asc" | "desc";
+
+export interface ProductFilter {
+  shortBy: ShortBy;
+  order: Order;
+}

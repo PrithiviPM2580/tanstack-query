@@ -1,5 +1,6 @@
 import { queryOptions } from "@tanstack/react-query";
 import { productsAPI } from "./api";
+import type { ProductFilter } from "./types";
 
 export const productQueries = {
   all: () => ["products"] as const,
@@ -16,11 +17,14 @@ export const productQueries = {
   browse: (query: string) =>
     queryOptions({
       queryKey: query
-        ? [...productQueries.all(), "search", query] as const
-        : [...productQueries.all(), "getAll"] as const,
+        ? ([...productQueries.all(), "search", query] as const)
+        : ([...productQueries.all(), "getAll"] as const),
       queryFn: () =>
-        query
-          ? productsAPI.searchProducts(query)
-          : productsAPI.getProducts(),
+        query ? productsAPI.searchProducts(query) : productsAPI.getProducts(),
+    }),
+  sort: (filter: ProductFilter) =>
+    queryOptions({
+      queryKey: [...productQueries.all(), "sort", filter] as const,
+      queryFn: () => productsAPI.sorting(filter),
     }),
 };
