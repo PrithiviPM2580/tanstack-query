@@ -2,6 +2,7 @@ import type { RouteObject } from "react-router-dom";
 import AllProduct from "../components/all-products";
 import SearchProducts from "../components/search-products";
 import SortProducts from "../components/sort-products";
+import PaginationProducts from "../components/pagination-products";
 
 export const queryRoutes: RouteObject[] = [
   {
@@ -15,5 +16,9 @@ export const queryRoutes: RouteObject[] = [
   {
     path: "/sort-product",
     element: <SortProducts />,
+  },
+  {
+    path: "/pagination-product",
+    element: <PaginationProducts />,
   },
 ];

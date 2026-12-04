@@ -20,3 +20,8 @@ export interface ProductFilter {
   shortBy: ShortBy;
   order: Order;
 }
+
+export interface ProductPagination {
+  limit: number;
+  skip: number;
+}

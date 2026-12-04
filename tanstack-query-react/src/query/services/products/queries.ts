@@ -1,6 +1,6 @@
 import { queryOptions } from "@tanstack/react-query";
 import { productsAPI } from "./api";
-import type { ProductFilter } from "./types";
+import type { ProductFilter, ProductPagination } from "./types";
 
 export const productQueries = {
   all: () => ["products"] as const,
@@ -26,5 +26,10 @@ export const productQueries = {
     queryOptions({
       queryKey: [...productQueries.all(), "sort", filter] as const,
       queryFn: () => productsAPI.sorting(filter),
+    }),
+  pagination: (pagination: ProductPagination) =>
+    queryOptions({
+      queryKey: [...productQueries.all(), "pagination", pagination] as const,
+      queryFn: () => productsAPI.pagination(pagination),
     }),
 };

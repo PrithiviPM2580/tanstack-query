@@ -1,4 +1,4 @@
-import type { Product, ProductFilter } from "./types";
+import type { Product, ProductFilter, ProductPagination } from "./types";
 
 export const productsAPI = {
   getProducts: async (): Promise<Product[]> => {
@@ -28,5 +28,18 @@ export const productsAPI = {
     const data = await response.json();
 
     return data.products as Product[];
+  },
+  pagination: async (
+    pagination: ProductPagination,
+  ): Promise<{ products: Product[]; total: number }> => {
+    const response = await fetch(
+      `https://dummyjson.com/products?limit=${pagination.limit}&skip=${pagination.skip}`,
+    );
+
+    if (!response.ok)
+      throw new Error("Failed to fetch products with pagination");
+    const data = await response.json();
+
+    return { products: data.products as Product[], total: data.total };
   },
 };
