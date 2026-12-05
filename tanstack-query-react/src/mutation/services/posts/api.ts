@@ -15,6 +15,16 @@ export const postsApi = {
 
     if (!response.ok) throw new Error("Failed to create post");
 
-    return (await response.json()) as Post;
+    const createdPost = (await response.json()) as Partial<Post>;
+    if (typeof createdPost.id !== "number") {
+      throw new Error("The create post response did not include a post ID");
+    }
+
+    return {
+      ...post,
+      id: createdPost.id,
+      reactions: createdPost.reactions ?? { likes: 0, dislikes: 0 },
+      views: createdPost.views ?? 0,
+    };
   },
 };

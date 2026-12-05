@@ -35,10 +35,7 @@ const formSchema = z.object({
     .trim()
     .min(20, "Post content must be at least 20 characters.")
     .max(500, "Post content must be at most 500 characters."),
-  tags: z
-    .string()
-    .trim()
-    .max(120, "Tags must be at most 120 characters."),
+  tags: z.string().trim().max(120, "Tags must be at most 120 characters."),
   userId: z.number().int().positive("User ID must be a positive number."),
 });
 
