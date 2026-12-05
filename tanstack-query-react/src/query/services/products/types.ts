@@ -25,3 +25,10 @@ export interface ProductPagination {
   limit: number;
   skip: number;
 }
+
+export type ProductPlaceholder = Pick<
+  Product,
+  "id" | "title" | "price" | "rating" | "thumbnail"
+>;
+
+export type ProductResult = Product | ProductPlaceholder;

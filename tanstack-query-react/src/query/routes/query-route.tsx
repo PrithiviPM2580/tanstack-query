@@ -4,8 +4,10 @@ import SearchProducts from "../components/search-products";
 import SortProducts from "../components/sort-products";
 import PaginationProducts from "../components/pagination-products";
 import InfiniteProducts from "../components/infinite-products";
-import Products from "../components/get-product/products";
-import GetProduct from "../components/get-product/get-product";
+import ProductsInitialData from "../components/initial-data/products";
+import GetProductInitalData from "../components/initial-data/get-product";
+import ProductsPlaceholderData from "../components/placeholder-data/products";
+import GetProductPlaceholderData from "../components/placeholder-data/get-product";
 
 export const queryRoutes: RouteObject[] = [
   {
@@ -30,10 +32,18 @@ export const queryRoutes: RouteObject[] = [
   },
   {
     path: "/initial-data-product/",
-    element: <Products />,
+    element: <ProductsInitialData />,
   },
   {
     path: "/initial-data-product/:id",
-    element: <GetProduct />,
+    element: <GetProductInitalData />,
+  },
+  {
+    path: "/placeholder-data-product/",
+    element: <ProductsPlaceholderData />,
+  },
+  {
+    path: "/placeholder-data-product/:id",
+    element: <GetProductPlaceholderData />,
   },
 ];

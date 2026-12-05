@@ -1,4 +1,9 @@
-import type { Product, ProductFilter, ProductPagination } from "./types";
+import type {
+  Product,
+  ProductFilter,
+  ProductPagination,
+  ProductPlaceholder,
+} from "./types";
 
 export const productsAPI = {
   getProducts: async (): Promise<Product[]> => {
@@ -56,6 +61,29 @@ export const productsAPI = {
     return { products: data.products as Product[], total: data.total };
   },
   initialData: async (id: number): Promise<Product> => {
+    const response = await fetch(`https://dummyjson.com/products/${id}`);
+
+    if (!response.ok) throw new Error("Failed to fetch product data");
+    const data = await response.json();
+
+    return data as Product;
+  },
+  placeholderDataAll: async (): Promise<ProductPlaceholder[]> => {
+    const response = await fetch("https://dummyjson.com/products");
+
+    if (!response.ok) throw new Error("Failed to fetch products");
+    const data = await response.json();
+
+    return data.products.map((product: Product) => ({
+      id: product.id,
+      title: product.title,
+      price: product.price,
+      rating: product.rating,
+      thumbnail: product.thumbnail,
+    })) as ProductPlaceholder[];
+  },
+  placeholderData: async (id: number): Promise<Product> => {
+    await new Promise((resolve) => setTimeout(resolve, 5000)); // Simulate a delay
     const response = await fetch(`https://dummyjson.com/products/${id}`);
 
     if (!response.ok) throw new Error("Failed to fetch product data");

@@ -1,6 +1,6 @@
 import { queryOptions, infiniteQueryOptions } from "@tanstack/react-query";
 import { productsAPI } from "./api";
-import type { ProductFilter, ProductPagination } from "./types";
+import type { ProductFilter, ProductPagination, ProductResult } from "./types";
 
 export const productQueries = {
   all: () => ["products"] as const,
@@ -46,5 +46,17 @@ export const productQueries = {
     queryOptions({
       queryKey: [...productQueries.all(), "initialData", id] as const,
       queryFn: () => productsAPI.initialData(id),
+    }),
+  placeholderDataAll: () =>
+    queryOptions({
+      queryKey: [...productQueries.all(), "placeholderDataAll"] as const,
+      queryFn: () => productsAPI.placeholderDataAll(),
+    }),
+  placeholderData: (id: number) =>
+    queryOptions({
+      queryKey: [...productQueries.all(), "placeholderData", id] as const,
+      queryFn: (): Promise<ProductResult> =>
+        productsAPI.placeholderData(id),
+      enabled: !!id,
     }),
 };
