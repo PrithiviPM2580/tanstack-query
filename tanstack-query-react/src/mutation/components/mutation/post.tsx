@@ -5,15 +5,11 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { postQueries } from "../services/posts/queries";
-import {
-  Eye,
-  MessageSquareText,
-  RefreshCw,
-  ThumbsUp,
-} from "lucide-react";
+import { Eye, MessageSquareText, RefreshCw, ThumbsUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useQuery } from "@tanstack/react-query";
+import { postQueries } from "@/mutation/services/posts/queries";
+import CreatePost from "./create-post";
 
 const Post = () => {
   const { data, error, status, refetch, isFetching } = useQuery(
@@ -74,15 +70,18 @@ const Post = () => {
               Explore what the community is talking about.
             </p>
           </div>
-          <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <MessageSquareText className="size-4" aria-hidden="true" />
-            <span>{data.total} posts to explore</span>
-            {isFetching && (
-              <RefreshCw
-                className="ml-1 size-3.5 animate-spin"
-                aria-label="Refreshing posts"
-              />
-            )}
+          <div className="flex flex-col gap-3 sm:items-end">
+            <CreatePost />
+            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+              <MessageSquareText className="size-4" aria-hidden="true" />
+              <span>{data.total} posts to explore</span>
+              {isFetching && (
+                <RefreshCw
+                  className="ml-1 size-3.5 animate-spin"
+                  aria-label="Refreshing posts"
+                />
+              )}
+            </div>
           </div>
         </header>
 

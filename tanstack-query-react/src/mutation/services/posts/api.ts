@@ -2,7 +2,7 @@ import type { CreatePost, Post, Posts } from "./types";
 
 export const postsApi = {
   getAll: async (): Promise<Posts> => {
-    const response = await fetch("https://dummyjson.com/posts");
+    const response = await fetch("https://dummyjson.com/posts?limit=8&skip=0");
     if (!response.ok) throw new Error("Failed to fetch posts");
     return (await response.json()) as Posts;
   },
