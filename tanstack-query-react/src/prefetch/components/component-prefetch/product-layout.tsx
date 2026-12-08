@@ -1,6 +1,6 @@
 import { noop, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
-import { api } from "../services/api";
+import { api } from "@/prefetch/services/api";
 import Products from "./products";
 
 const ProductLayout = () => {

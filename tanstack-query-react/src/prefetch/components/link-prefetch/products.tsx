@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { api } from "../services/api";
+import { api } from "@/prefetch/services/api";
 import {
   Card,
   CardContent,
@@ -11,7 +11,7 @@ import { PackageCheck, RefreshCw, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 
-const Products = () => {
+const PrefetchProducts = () => {
   const { data, status, error, isFetching, refetch } = useQuery({
     queryKey: ["products"],
     queryFn: api.getProducts,
@@ -167,4 +167,4 @@ const Products = () => {
   );
 };
 
-export default Products;
+export default PrefetchProducts;
