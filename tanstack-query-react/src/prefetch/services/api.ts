@@ -1,7 +1,7 @@
 import type { Product, User } from "./types";
 
 export const api = {
-  getAllUser: async (): Promise<User[]> => {
+  getAllUsers: async (): Promise<User[]> => {
     const response = await fetch("https://dummyjson.com/users");
 
     if (!response.ok) throw new Error("Failed to fetch users");
