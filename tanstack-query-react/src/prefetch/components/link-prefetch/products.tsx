@@ -15,6 +15,7 @@ const PrefetchProducts = () => {
   const { data, status, error, isFetching, refetch } = useQuery({
     queryKey: ["products"],
     queryFn: api.getProducts,
+    staleTime: 1000 * 60 * 5, // 5 minutes
   });
 
   if (status === "pending" && !data) {
