@@ -26,7 +26,7 @@ const Products = () => {
             {Array.from({ length: 8 }, (_, index) => (
               <Card key={index} size="sm" className="animate-pulse">
                 <CardContent className="space-y-4">
-                  <div className="aspect-[4/3] rounded-xl bg-muted" />
+                  <div className="aspect-4/3 rounded-xl bg-muted" />
                   <div className="h-4 w-2/3 rounded bg-muted" />
                   <div className="h-4 w-1/2 rounded bg-muted" />
                 </CardContent>
@@ -123,7 +123,7 @@ const Products = () => {
                         src={product.thumbnail}
                         alt={product.title}
                         loading="lazy"
-                        className="aspect-[4/3] w-full object-contain p-5 transition duration-300 group-hover:scale-105"
+                        className="aspect-4/3 w-full object-contain p-5 transition duration-300 group-hover:scale-105"
                       />
                     </div>
 
